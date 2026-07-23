@@ -10,6 +10,7 @@
     "test": "vitest run",
     "probe:supabase": "tsx scripts/probe-supabase.ts",
     "probe:resend": "tsx scripts/probe-resend.ts",
+    "verifica:lead-crud": "tsx scripts/verifica-lead-crud.ts",
     "pdf:esempio": "tsx scripts/genera-pdf-esempio.ts",
     "email:test": "tsx scripts/invia-email-test.ts"
   },
