@@ -19,3 +19,16 @@ Verificate installando i pacchetti reali in una scratchpad e ispezionando i file
 
 ## Vincolo critico: Edge Runtime nel middleware
 Il middleware Next.js (`middleware.ts`) gira di default su **Edge Runtime**, che non supporta il modulo Node `crypto` (niente `crypto.createHmac`, niente `crypto.timingSafeEqual`). La firma del cookie di sessione admin usa quindi la **Web Crypto API** (`crypto.subtle`), disponibile sia in Edge Runtime sia in Node.js 19+, così `lib/auth.ts` funziona identico in `middleware.ts` (edge) e nelle API routes (node).
+
+## 2026-07-23 — TypeScript 7.0.2 incompatibile con il type-checker integrato di Next.js 16.2.11
+Durante la verifica di build del Task 2, `typescript@^7.0.2` (pinnato inizialmente nel piano) causava il crash sistematico di `npm run build`:
+```
+It looks like you're trying to use TypeScript but do not have the required package(s) installed.
+Installing dependencies
+... (reinstall spurio, "up to date") ...
+The "id" argument must be of type string. Received undefined
+Next.js build worker exited with code: 1 and signal: null
+```
+**Causa radice** (verificata leggendo il sorgente di `next`): TypeScript 7 ristruttura il pacchetto npm attorno al nuovo compilatore nativo — `node_modules/typescript/lib/` non contiene più `typescript.js` (il bundle monolitico classico), sostituito da binari nativi per piattaforma (es. `@typescript/typescript-win32-x64`) e da una `exports` map ristretta (`.`, `./package.json`, `./unstable/*`). Il modulo interno di Next `has-necessary-dependencies.js` verifica la presenza del file `typescript/lib/typescript.js` con un semplice `existsSync` per decidere se TypeScript è "installato": non trovandolo, considera sempre TypeScript mancante anche se è installato e perfettamente funzionante (`npx tsc --version` funziona). Next tenta quindi un reinstall automatico (no-op, ma con l'effetto collaterale di rimuovere il caret `^` da `package.json`), poi prosegue assumendo che la risoluzione sia andata a buon fine e finisce per chiamare `require(undefined)`, da cui il crash.
+`next dev` non è bloccato da questo problema (la verifica avviene in background senza interrompere il serving), ma `next build` sì, sempre e in modo riproducibile.
+**Risoluzione:** pinnato `typescript` a `^5.9.3` (ultima stabile della linea 5.x) invece di `^7.0.2`. Con questa versione `npm run build` completa correttamente sia la fase di compilazione Turbopack sia la fase di type-check ("Finished TypeScript in ~8.0s"). Vedi `memory/decisions.md` per il dettaglio della decisione.
