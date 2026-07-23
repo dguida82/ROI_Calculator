@@ -91,8 +91,8 @@ Fonte: `Loghi e brandbook/Brand book CVA.pdf`.
 - **Deploy**: Vercel (Hobby), repo GitHub collegato. Env vars richieste: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`.
 - **Go-live gate**: il dominio `cvatechnology.it` deve risultare `verified` su Resend (`npm run probe:resend`) prima di affidarsi al mittente `noreply@cvatechnology.it` in produzione.
 - **Stato attuale**:
-  - [ ] Progetto Supabase creato e migration eseguita
-  - [ ] Account Resend creato, dominio `cvatechnology.it` aggiunto
-  - [ ] Dominio `cvatechnology.it` verificato su Resend (go-live gate)
+  - [x] Progetto Supabase creato e migration eseguita
+  - [x] Account Resend creato, dominio `cvatechnology.it` aggiunto
+  - [x] Dominio `cvatechnology.it` verificato su Resend (go-live gate)
   - [ ] Deploy su Vercel completato
 - **Self-annealing**: quando un bug emerge in produzione, analizza l'errore reale (log Vercel/Supabase/Resend), applica il fix nel Tool interessato in `lib/`, aggiungi un test che lo copre, poi aggiorna la SOP corrispondente in `architecture/*.md` con la lezione imparata.
