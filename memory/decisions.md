@@ -3,8 +3,8 @@
 ## Database: Supabase (non Vercel Postgres)
 **Perché:** nessuna preferenza specifica per l'ecosistema Vercel; Supabase offre un free tier più generoso senza limite di ore di compute. **Come applicarlo:** accesso solo server-side con `SUPABASE_SERVICE_ROLE_KEY`, nessuna policy RLS pubblica da gestire.
 
-## Mittente email: dominio verificato cvaweb.it (non onboarding@resend.dev)
-**Perché:** più professionale e credibile per un cliente PMI; accesso al DNS del dominio CVA disponibile. **Come applicarlo:** il probe Resend (Task 8) verifica lo stato del dominio ma non blocca lo sviluppo — la verifica DNS può richiedere fino a 72 ore ed è un gate solo per il go-live, non per scrivere codice.
+## Mittente email: dominio verificato cvatechnology.it (non onboarding@resend.dev)
+**Perché:** più professionale e credibile per un cliente PMI; accesso al DNS del dominio CVA disponibile. **Nota:** durante il Task 7 l'utente ha aggiunto su Resend il dominio `cvatechnology.it` invece di `cvaweb.it` (deciso inizialmente in fase di brainstorming) — tutti i riferimenti al mittente nel codice (Task 8 probe, Task 12 `lib/resend.ts`) usano `cvatechnology.it`. **Come applicarlo:** il probe Resend (Task 8) verifica lo stato del dominio ma non blocca lo sviluppo — la verifica DNS può richiedere fino a 72 ore ed è un gate solo per il go-live, non per scrivere codice.
 
 ## Flusso lead: salva prima, invia dopo (non tutto-o-niente)
 **Perché:** un lead commerciale non deve mai andare perso per un errore transitorio di Resend. **Come applicarlo:** `app/api/lead/route.ts` salva il lead con `stato_invio="in_attesa"` PRIMA di generare il PDF o inviare l'email; se l'invio fallisce, il lead resta comunque salvato con `stato_invio="fallito"` e visibile in `/admin`.
