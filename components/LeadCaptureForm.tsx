@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { leadCaptureSchema, type LeadCaptureInput, type ROIInput } from "@/lib/schema";
@@ -9,6 +9,7 @@ type Stato = "idle" | "invio" | "inviato" | "fallito" | "errore";
 
 export function LeadCaptureForm({ input }: { input: ROIInput }) {
   const [stato, setStato] = useState<Stato>("idle");
+  const [attesaLunga, setAttesaLunga] = useState(false);
   const {
     register,
     handleSubmit,
@@ -17,6 +18,15 @@ export function LeadCaptureForm({ input }: { input: ROIInput }) {
   } = useForm<LeadCaptureInput>({ resolver: zodResolver(leadCaptureSchema) });
 
   const consensoDato = watch("consensoPrivacy");
+
+  useEffect(() => {
+    if (stato !== "invio") {
+      setAttesaLunga(false);
+      return;
+    }
+    const timer = setTimeout(() => setAttesaLunga(true), 3000);
+    return () => clearTimeout(timer);
+  }, [stato]);
 
   async function onSubmit(lead: LeadCaptureInput) {
     setStato("invio");
@@ -100,6 +110,12 @@ export function LeadCaptureForm({ input }: { input: ROIInput }) {
       >
         {stato === "invio" ? "Invio in corso..." : "Invia il mio report"}
       </button>
+      {stato === "invio" && attesaLunga && (
+        <p className="text-sm text-cva-sage">
+          Stiamo preparando il tuo report, può richiedere qualche secondo in più alla prima
+          richiesta della giornata.
+        </p>
+      )}
       {stato === "errore" && <p className="text-sm text-cva-red">Qualcosa è andato storto, riprova.</p>}
     </form>
   );
