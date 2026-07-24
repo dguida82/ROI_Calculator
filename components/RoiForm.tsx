@@ -72,7 +72,7 @@ export function RoiForm({ onChange }: { onChange: (input: ROIInput | null) => vo
           type="number"
           min={1}
           className="mt-1 w-full rounded-md border border-gray-300 p-2"
-          {...register("numeroDipendenti", { valueAsNumber: true })}
+          {...register("numeroDipendenti")}
         />
         {errors.numeroDipendenti && (
           <p className="mt-1 text-sm text-cva-red">{errors.numeroDipendenti.message}</p>
@@ -88,7 +88,7 @@ export function RoiForm({ onChange }: { onChange: (input: ROIInput | null) => vo
           step="0.5"
           min={0.5}
           className="mt-1 w-full rounded-md border border-gray-300 p-2"
-          {...register("oreSettimanaliRipetitive", { valueAsNumber: true })}
+          {...register("oreSettimanaliRipetitive")}
         />
         {errors.oreSettimanaliRipetitive && (
           <p className="mt-1 text-sm text-cva-red">{errors.oreSettimanaliRipetitive.message}</p>
@@ -107,7 +107,7 @@ export function RoiForm({ onChange }: { onChange: (input: ROIInput | null) => vo
           step="0.5"
           min={0.5}
           className="mt-1 w-full rounded-md border border-gray-300 p-2"
-          {...register("costoOrarioMedio", { valueAsNumber: true })}
+          {...register("costoOrarioMedio")}
         />
         {errors.costoOrarioMedio && (
           <p className="mt-1 text-sm text-cva-red">{errors.costoOrarioMedio.message}</p>
@@ -144,7 +144,7 @@ export function RoiForm({ onChange }: { onChange: (input: ROIInput | null) => vo
           min={20}
           max={80}
           className="w-full accent-cva-red"
-          {...register("percentualeAutomazione", { valueAsNumber: true })}
+          {...register("percentualeAutomazione")}
         />
       </div>
 
@@ -166,7 +166,7 @@ export function RoiForm({ onChange }: { onChange: (input: ROIInput | null) => vo
               step="10"
               min={0}
               className="mt-1 w-full rounded-md border border-gray-300 p-2"
-              {...register("costoMensileAI", { valueAsNumber: true })}
+              {...register("costoMensileAI")}
             />
           </div>
         )}
