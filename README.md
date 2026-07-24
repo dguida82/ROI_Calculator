@@ -46,6 +46,11 @@ ADMIN_PASSWORD=<scegli una password per /admin>
 ADMIN_SESSION_SECRET=<stringa casuale, es. generata con: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))">
 ```
 
+Il form di cattura lead richiede il consenso esplicito al trattamento dati
+(checkbox obbligatoria, collegata all'informativa privacy pubblicata su
+`https://www.cvaweb.it/cva_privacy.pdf`) — nessuna configurazione aggiuntiva
+necessaria, il link è già nel codice.
+
 ### 5. Verifica i collegamenti esterni (Fase L)
 
 ```bash

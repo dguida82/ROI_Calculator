@@ -59,6 +59,7 @@ type Lead = {
   input: ROIInput;
   risultato: ROIResult;
   statoInvio: "in_attesa" | "inviato" | "fallito";
+  consensoPrivacy: boolean;
 };
 ```
 
@@ -68,7 +69,7 @@ Fonte: `Loghi e brandbook/Brand book CVA.pdf`.
 
 - Colori: `cva-red #B41B14`, `cva-ink #243238`, `cva-offwhite #EEEFF1`, `cva-sage #7A9E99`
 - Font: Inter (body), Lora (titoli) — alternative del brand book ad Aptos Narrow/Constantia
-- Tono: caldo ma professionale (Caregiver/Saggio/Uomo comune), "tu" sul sito, forma attiva, frasi brevi
+- Tono: caldo ma professionale (Caregiver/Saggio/Uomo comune) — "tu" sul sito, "voi" nelle email commerciali (regola del brand book, pagina "Identità verbale")
 - CTA corrette: "Parliamone insieme", "Contattaci per un confronto"
 - CTA vietate: "Approfitta subito", "Clicca qui per info", "leader di settore", "a 360 gradi"
 
