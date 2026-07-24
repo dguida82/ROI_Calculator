@@ -16,11 +16,12 @@
 - Fuori scope: nessuna cancellazione lead da `/admin` (gestione manuale da pannello Supabase); nessuna modifica al sito pubblico (`app/page.tsx`, già coerente col brand book); nessun cambio al dominio mittente (`cvatechnology.it`) o al sito collegato (`cvaweb.it`, split intenzionale confermato dall'utente).
 - **Logo**: file `public/logo-cva.jpeg` esistente, versione originale (rosso su sfondo bianco) — va usato sia nel PDF sia in calce all'email, per rispettare la regola del brand book ("nelle mail in calce, nei documenti ufficiali").
 - **Colori brand** (tutti e 4 vanno usati nel PDF secondo le regole d'uso del brand book): `#B41B14` (Rosso CVA — titoli/evidenze), `#243238` (Inchiostro — testo principale), `#EEEFF1` (Bianco sporco — sfondi/card), `#7A9E99` (Salvia — elementi secondari).
-- **Font**: Inter (corpo) e Lora (titoli) — stessi font già usati sul sito via `next/font/google`, da registrare nel PDF via `Font.register` di `@react-pdf/renderer` usando i file reali del pacchetto `@fontsource` (verificato: `@fontsource/inter@5.3.0` e `@fontsource/lora@5.3.0`, file `.woff2` in `node_modules/@fontsource/{inter,lora}/files/{inter,lora}-latin-{400,700}-normal.woff2`).
+- **Font**: Inter (corpo) e Lora (titoli) — stessi font già usati sul sito via `next/font/google`, da registrare nel PDF via `Font.register` di `@react-pdf/renderer` usando i file reali del pacchetto `@fontsource` (verificato: `@fontsource/inter@5.3.0` e `@fontsource/lora@5.3.0`, file `.woff` — non `.woff2` — in `node_modules/@fontsource/{inter,lora}/files/{inter,lora}-latin-{400,700}-normal.woff`; vedi nota sotto sul perché `.woff2` è stato scartato).
 - **Tono email commerciali**: seconda persona plurale ("voi"), non "tu" (regola del brand book, diversa dal sito che usa "tu") — es. "trovate in allegato", "i vostri processi".
 - **CTA calda da brand book**: *"Parliamone insieme"*.
 - **Vietato**: linguaggio aggressivo/da marketing generico — *"Approfitta subito"*, *"Clicca qui per info"*, *"leader di settore"*, *"a 360 gradi"*.
-- Verificato contro il codice sorgente reale installato in questo progetto (non assunto a memoria): l'`Attachment` di `resend@6.18.0` supporta `contentId?: string` — se impostato, l'allegato diventa un'immagine inline referenziabile nell'HTML con il prefisso `cid:`. `Font.register` di `@react-pdf/renderer` (pacchetto `@react-pdf/font`) accetta un path assoluto di filesystem come `src` (letto via `fontkit.open`, nessun bisogno di `require.resolve` o di un URL) e supporta file `.woff2`.
+- Verificato contro il codice sorgente reale installato in questo progetto (non assunto a memoria): l'`Attachment` di `resend@6.18.0` supporta `contentId?: string` — se impostato, l'allegato diventa un'immagine inline referenziabile nell'HTML con il prefisso `cid:`. `Font.register` di `@react-pdf/renderer` (pacchetto `@react-pdf/font`) accetta un path assoluto di filesystem come `src` (letto via `fontkit.open`, nessun bisogno di `require.resolve` o di un URL).
+- **Correzione emersa durante l'implementazione del Task 7 (non nella verifica iniziale):** i file `.woff2` di `@fontsource/{inter,lora}` vengono aperti correttamente da `Font.register`/`fontkit.open`, ma fanno crashare `fontkit` con `RangeError: Offset is outside the bounds of the DataView` nella fase di subsetting/embedding durante `renderToStream` (fontkit 2.0.4, Node 24/Windows) — un problema che il solo controllo dei tipi TypeScript e la sola registrazione non rivelano, si manifesta solo generando davvero un PDF. I file `.woff` (non `.woff2`) della stessa versione dello stesso pacchetto funzionano correttamente end-to-end (verificato con una generazione reale del PDF). Usare quindi `.woff`, non `.woff2`, ovunque nel Task 7.
 - Rischio noto per il go-live (da verificare dopo il primo deploy su Vercel, non bloccante per questo piano): i file font in `node_modules/@fontsource/**` sono letti a runtime via `path.join(process.cwd(), ...)`, un pattern non standard per l'output file tracing di Vercel. Se dopo il deploy `npm run pdf:esempio` o l'invio reale di un'email dovessero fallire per file mancanti, la soluzione è aggiungere in `next.config.mjs`:
   ```javascript
   const nextConfig = {
@@ -604,16 +605,16 @@ const FONT_DIR_LORA = path.join(process.cwd(), "node_modules/@fontsource/lora/fi
 Font.register({
   family: "Inter",
   fonts: [
-    { src: path.join(FONT_DIR_INTER, "inter-latin-400-normal.woff2"), fontWeight: 400 },
-    { src: path.join(FONT_DIR_INTER, "inter-latin-700-normal.woff2"), fontWeight: 700 },
+    { src: path.join(FONT_DIR_INTER, "inter-latin-400-normal.woff"), fontWeight: 400 },
+    { src: path.join(FONT_DIR_INTER, "inter-latin-700-normal.woff"), fontWeight: 700 },
   ],
 });
 
 Font.register({
   family: "Lora",
   fonts: [
-    { src: path.join(FONT_DIR_LORA, "lora-latin-400-normal.woff2"), fontWeight: 400 },
-    { src: path.join(FONT_DIR_LORA, "lora-latin-700-normal.woff2"), fontWeight: 700 },
+    { src: path.join(FONT_DIR_LORA, "lora-latin-400-normal.woff"), fontWeight: 400 },
+    { src: path.join(FONT_DIR_LORA, "lora-latin-700-normal.woff"), fontWeight: 700 },
   ],
 });
 
