@@ -66,7 +66,7 @@ export function ReportDocument({ input, risultato }: { input: ROIInput; risultat
     <Document>
       <Page size="A4" style={styles.page}>
         <Image style={styles.logo} src={{ data: LOGO_BUFFER, format: "jpg" }} />
-        <Text style={styles.title}>Report ROI — AI Coworker</Text>
+        <Text style={styles.title}>Report ROI — Digital CoWorker</Text>
         <Text style={styles.subtitle}>
           Stima di risparmio per {NOMI_REPARTO_LEGGIBILI[input.reparto]}
         </Text>

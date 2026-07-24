@@ -27,11 +27,11 @@ export function buildReportEmail(params: {
   return {
     from: MITTENTE,
     to: params.to,
-    subject: "Il vostro report ROI con l'AI Coworker",
+    subject: "Il vostro report ROI con il Digital CoWorker",
     html: `
       <p>${saluto}</p>
       <p>Vi confermiamo che trovate in allegato il report con la stima del risparmio
-      che potreste ottenere introducendo un AI coworker nei vostri processi.</p>
+      che potreste ottenere introducendo un Digital CoWorker nei vostri processi.</p>
       <p>${sintesiVoi}</p>
       <p>Parliamone insieme: <a href="https://www.cvaweb.it">contattateci per un confronto</a>.</p>
       <p>A presto,<br/>Il team CVA</p>

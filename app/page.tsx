@@ -21,7 +21,7 @@ export default function HomePage() {
           priority
         />
         <h1 className="font-serif text-2xl font-bold text-cva-ink">
-          Calcolatore ROI: quanto puoi risparmiare con un AI Coworker
+          Calcolatore ROI: quanto puoi risparmiare con un Digital CoWorker
         </h1>
         <p className="text-cva-ink">
           Rispondi a poche domande e scopri subito quante ore e quanti euro potresti

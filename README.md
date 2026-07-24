@@ -1,7 +1,7 @@
-# Calcolatore ROI AI Coworker — CVA
+# Calcolatore ROI Digital CoWorker — CVA
 
-App Next.js che stima il risparmio (ore/€) ottenibile da una PMI introducendo un AI
-coworker nei propri processi, con cattura lead opzionale (PDF via email) e area
+App Next.js che stima il risparmio (ore/€) ottenibile da una PMI introducendo un Digital
+CoWorker nei propri processi, con cattura lead opzionale (PDF via email) e area
 admin per CVA.
 
 ## Stack

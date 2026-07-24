@@ -159,7 +159,7 @@ export function RoiForm({ onChange }: { onChange: (input: ROIInput | null) => vo
         {avanzatoAperto && (
           <div className="mt-3">
             <label className="block text-sm font-medium text-cva-ink">
-              Costo mensile stimato dell&apos;abbonamento AI coworker (€/mese)
+              Costo mensile stimato dell&apos;abbonamento Digital CoWorker (€/mese)
             </label>
             <input
               type="number"

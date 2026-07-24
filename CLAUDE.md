@@ -1,9 +1,9 @@
 # CLAUDE.md — Costituzione del Progetto
 
-## Calcolatore ROI AI Coworker (CVA)
+## Calcolatore ROI Digital CoWorker (CVA)
 
 Web app Next.js a pagina singola che stima il risparmio (ore/€) ottenibile da una PMI
-introducendo un AI coworker, con cattura lead opzionale (PDF via email) e area admin
+introducendo un Digital CoWorker, con cattura lead opzionale (PDF via email) e area admin
 per CVA. Design completo: `docs/superpowers/specs/2026-07-23-calcolatore-roi-design.md`.
 Piano di implementazione: `docs/superpowers/plans/2026-07-23-calcolatore-roi-implementation.md`.
 
