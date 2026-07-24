@@ -20,6 +20,9 @@ export function buildReportEmail(params: {
   pdfBuffer: Buffer;
 }) {
   const saluto = params.nome ? `Buongiorno ${params.nome},` : "Buongiorno,";
+  const ore = params.risultato.oreRisparmiateSettimana.toFixed(1);
+  const euro = Math.round(params.risultato.risparmioLordoAnnuo).toLocaleString("it-IT");
+  const sintesiVoi = `In base ai dati che ci avete fornito, potreste liberare circa ${ore} ore/settimana del team, per un risparmio stimato di ${euro}€ l'anno.`;
 
   return {
     from: MITTENTE,
@@ -29,7 +32,7 @@ export function buildReportEmail(params: {
       <p>${saluto}</p>
       <p>Vi confermiamo che trovate in allegato il report con la stima del risparmio
       che potreste ottenere introducendo un AI coworker nei vostri processi.</p>
-      <p>${params.risultato.fraseSintesi}</p>
+      <p>${sintesiVoi}</p>
       <p>Parliamone insieme: <a href="https://www.cvaweb.it">contattateci per un confronto</a>.</p>
       <p>A presto,<br/>Il team CVA</p>
       <img src="cid:${LOGO_CONTENT_ID}" alt="CVA - Your technology partner" width="120" />

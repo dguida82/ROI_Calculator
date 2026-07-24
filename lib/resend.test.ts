@@ -21,6 +21,11 @@ describe("buildReportEmail", () => {
     expect(email.html).toContain("vostri processi");
     expect(email.html).not.toMatch(/\btrovi\b/);
     expect(email.html).not.toMatch(/\btuoi\b/);
+    // La fraseSintesi condivisa con ResultCard è scritta in seconda persona
+    // singolare (tu) ed è corretta lì, ma non deve mai finire verbatim
+    // nell'email, che è in seconda persona plurale (voi).
+    expect(email.html).not.toContain(risultato.fraseSintesi);
+    expect(email.html).not.toMatch(/\btu[ao]?\b/i);
   });
 
   it("allega il logo come immagine inline referenziata via cid", () => {
