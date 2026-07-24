@@ -12,8 +12,11 @@ export function LeadCaptureForm({ input }: { input: ROIInput }) {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<LeadCaptureInput>({ resolver: zodResolver(leadCaptureSchema) });
+
+  const consensoDato = watch("consensoPrivacy");
 
   async function onSubmit(lead: LeadCaptureInput) {
     setStato("invio");
@@ -73,9 +76,26 @@ export function LeadCaptureForm({ input }: { input: ROIInput }) {
         className="w-full rounded-md border border-gray-300 p-2"
         {...register("azienda")}
       />
+      <label className="flex items-start gap-2 text-sm text-cva-ink">
+        <input type="checkbox" className="mt-1" {...register("consensoPrivacy")} />
+        <span>
+          Ho letto e accetto l&apos;
+          <a
+            href="https://www.cvaweb.it/cva_privacy.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-cva-sage underline"
+          >
+            informativa privacy
+          </a>
+        </span>
+      </label>
+      {errors.consensoPrivacy && (
+        <p className="text-sm text-cva-red">{errors.consensoPrivacy.message}</p>
+      )}
       <button
         type="submit"
-        disabled={stato === "invio"}
+        disabled={stato === "invio" || !consensoDato}
         className="rounded-md bg-cva-red px-4 py-2 text-white disabled:opacity-50"
       >
         {stato === "invio" ? "Invio in corso..." : "Invia il mio report"}
