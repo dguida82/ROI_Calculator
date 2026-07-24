@@ -42,18 +42,31 @@ describe("roiInputSchema", () => {
 });
 
 describe("leadCaptureSchema", () => {
-  it("accepts an email-only submission", () => {
-    const result = leadCaptureSchema.safeParse({ email: "mario@esempio.it" });
+  const validLead = { email: "mario@esempio.it", consensoPrivacy: true };
+
+  it("accepts an email-only submission with consent given", () => {
+    const result = leadCaptureSchema.safeParse(validLead);
     expect(result.success).toBe(true);
   });
 
   it("rejects an invalid email", () => {
-    const result = leadCaptureSchema.safeParse({ email: "non-valida" });
+    const result = leadCaptureSchema.safeParse({ ...validLead, email: "non-valida" });
     expect(result.success).toBe(false);
   });
 
   it("rejects a missing email", () => {
-    const result = leadCaptureSchema.safeParse({ nome: "Mario" });
+    const result = leadCaptureSchema.safeParse({ consensoPrivacy: true });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a missing consensoPrivacy", () => {
+    const { consensoPrivacy, ...withoutConsent } = validLead;
+    const result = leadCaptureSchema.safeParse(withoutConsent);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects consensoPrivacy set to false", () => {
+    const result = leadCaptureSchema.safeParse({ ...validLead, consensoPrivacy: false });
     expect(result.success).toBe(false);
   });
 });

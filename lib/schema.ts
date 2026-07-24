@@ -24,6 +24,9 @@ export const leadCaptureSchema = z.object({
   nome: z.string().trim().max(200).optional().or(z.literal("")),
   email: z.string().trim().email("Inserisci un'email valida"),
   azienda: z.string().trim().max(200).optional().or(z.literal("")),
+  consensoPrivacy: z.boolean().refine((v) => v === true, {
+    message: "Devi accettare l'informativa privacy per procedere",
+  }),
 });
 
 export type LeadCaptureInput = z.infer<typeof leadCaptureSchema>;
@@ -49,6 +52,7 @@ export const leadRowSchema = z.object({
   input: roiInputSchema,
   risultato: roiResultSchema,
   statoInvio: z.enum(["in_attesa", "inviato", "fallito"]),
+  consensoPrivacy: z.boolean(),
 });
 
 export type Lead = z.infer<typeof leadRowSchema>;
