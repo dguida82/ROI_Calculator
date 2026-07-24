@@ -34,6 +34,7 @@ export async function POST(request: Request) {
     azienda: leadInput.azienda || null,
     input,
     risultato,
+    consensoPrivacy: leadInput.consensoPrivacy,
   });
 
   try {

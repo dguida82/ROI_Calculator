@@ -19,6 +19,7 @@ async function main() {
       risparmioLordoAnnuo: 23000,
       fraseSintesi: "Test",
     },
+    consensoPrivacy: true,
   });
   console.log("Lead creato:", lead.id, lead.statoInvio);
 

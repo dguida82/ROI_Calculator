@@ -21,6 +21,7 @@ type LeadRow = {
   input: ROIInput;
   risultato: ROIResult;
   stato_invio: Lead["statoInvio"];
+  consenso_privacy: boolean;
 };
 
 function rowToLead(row: LeadRow): Lead {
@@ -33,6 +34,7 @@ function rowToLead(row: LeadRow): Lead {
     input: row.input,
     risultato: row.risultato,
     statoInvio: row.stato_invio,
+    consensoPrivacy: row.consenso_privacy,
   };
 }
 
@@ -42,6 +44,7 @@ export async function createLead(data: {
   azienda: string | null;
   input: ROIInput;
   risultato: ROIResult;
+  consensoPrivacy: boolean;
 }): Promise<Lead> {
   const supabase = getClient();
   const { data: row, error } = await supabase
@@ -53,6 +56,7 @@ export async function createLead(data: {
       input: data.input,
       risultato: data.risultato,
       stato_invio: "in_attesa",
+      consenso_privacy: data.consensoPrivacy,
     })
     .select()
     .single();
